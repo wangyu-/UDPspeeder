@@ -38,6 +38,10 @@ int delay_manager_t::get_timer_fd()
 
 // int add(my_time_t delay,const dest_t &dest,const char *data,int len);
 int delay_manager_t::add(my_time_t delay, const dest_t &dest, char *data, int len) {
+    if (len < 0 || len + 100 > buf_len) {
+        mylog(log_warn, "invalid len %d in delay_manager_t::add()\n", len);
+        return -1;
+    }
     delay_data_t delay_data;
     delay_data.dest = dest;
     // delay_data.data=data;

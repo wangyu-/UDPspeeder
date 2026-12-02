@@ -103,7 +103,7 @@ int blob_decode_t::output(int &n, char **&s_arr, int *&len_arr) {
     }
 
     n = (int)read_u32(input_buf + parser_pos);
-    if (n > max_blob_packet_num) {
+    if (n < 0 || n > max_blob_packet_num) {
         mylog(log_info, "failed 1\n");
         return -1;
     }
@@ -118,6 +118,10 @@ int blob_decode_t::output(int &n, char **&s_arr, int *&len_arr) {
         }
         len_arr[i] = (int)read_u16(input_buf + parser_pos);
         parser_pos += (int)sizeof(u16_t);
+        if (len_arr[i] > max_data_len + (int)sizeof(u32_t)) {
+            mylog(log_warn, "invalid blob len %d\n", len_arr[i]);
+            return -1;
+        }
         if (parser_pos + len_arr[i] > current_len) {
             mylog(log_info, "failed 3 %d  %d %d\n", parser_pos, len_arr[i], current_len);
             return -1;
