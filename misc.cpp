@@ -281,7 +281,11 @@ int handle_command(char *s) {
         if (g_fec_par.mode != a) {
             g_fec_par.mode = a;
 
-            assert(g_fec_par.rs_from_str(rs_par_str) == 0);  // re parse rs_par_str,not necessary at the moment, for further use
+            {
+                int ret = g_fec_par.rs_from_str(rs_par_str);  // re parse rs_par_str,not necessary at the moment, for further use
+                assert(ret == 0);
+                (void)ret;
+            }
             g_fec_par.version++;
         }
     } else if (strncmp(s, "timeout", strlen("timeout")) == 0) {
@@ -584,7 +588,11 @@ void process_arg(int argc, char *argv[]) {
             {"interval", required_argument, 0, 'i'},
             {NULL, 0, 0, 0}};
     int option_index = 0;
-    assert(g_fec_par.rs_from_str(rs_par_str) == 0);
+    {
+        int ret = g_fec_par.rs_from_str(rs_par_str);
+        assert(ret == 0);
+        (void)ret;
+    }
 
     for (i = 0; i < argc; i++) {
         if (strcmp(argv[i], "--unit-test") == 0) {

@@ -187,7 +187,11 @@ int fec_encode_manager_t::append(char *s, int len /*,int &is_first_packet*/) {
     }
     if (fec_par.mode == 0)  // for type 0 use blob
     {
-        assert(blob_encode.input(s, len) == 0);
+        {
+            int ret = blob_encode.input(s, len);
+            assert(ret == 0);
+            (void)ret;
+        }
     } else if (fec_par.mode == 1)  // for tpe 1 use  input_buf and counter
     {
         mylog(log_trace, "counter=%d\n", counter);
@@ -291,7 +295,11 @@ int fec_encode_manager_t::input(char *s, int len /*,int &is_first_packet*/) {
                 actual_redundant_num = fec_par.rs_par[best_data_num - 1].y;
             }
 
-            assert(blob_encode.output(actual_data_num, blob_output, fec_len) == 0);
+            {
+                int ret = blob_encode.output(actual_data_num, blob_output, fec_len);
+                assert(ret == 0);
+                (void)ret;
+            }
 
             if (debug_fec_enc)
                 mylog(log_debug, "[enc]seq=%08x x=%d y=%d len=%d cnt=%d\n", seq, actual_data_num, actual_redundant_num, fec_len, counter);
@@ -633,7 +641,11 @@ int fec_decode_manager_t::input(char *s, int len) {
                     y_got++;
                 fec_tmp_arr[it->first] = fec_data[it->second].buf;
             }
-            assert(rs_decode2(group_data_num, group_data_num + group_redundant_num, fec_tmp_arr, len) == 0);  // the input data has been modified in-place
+            {
+                int ret = rs_decode2(group_data_num, group_data_num + group_redundant_num, fec_tmp_arr, len);  // the input data has been modified in-place
+                assert(ret == 0);
+                (void)ret;
+            }
             // this line should always succeed
             mp[seq].fec_done = 1;
 
@@ -711,7 +723,11 @@ int fec_decode_manager_t::input(char *s, int len) {
             }
             mylog(log_trace, "fec done,%d %d,missed_packet_counter=%d\n", group_data_num, group_redundant_num, missed_packet_counter);
 
-            assert(rs_decode2(group_data_num, group_data_num + group_redundant_num, output_s_arr_buf, max_len) == 0);  // this should always succeed
+            {
+                int ret = rs_decode2(group_data_num, group_data_num + group_redundant_num, output_s_arr_buf, max_len);  // this should always succeed
+                assert(ret == 0);
+                (void)ret;
+            }
             mp[seq].fec_done = 1;
 
             int sum_ori = 0;

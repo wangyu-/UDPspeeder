@@ -284,7 +284,11 @@ int tunnel_client_event_loop() {
     int &remote_fd = conn_info.remote_fd;
     fd64_t &remote_fd64 = conn_info.remote_fd64;
 
-    assert(new_connected_socket2(remote_fd, remote_addr, out_addr, out_interface) == 0);
+    {
+        int ret = new_connected_socket2(remote_fd, remote_addr, out_addr, out_interface);
+        assert(ret == 0);
+        (void)ret;
+    }
     remote_fd64 = fd_manager.create(remote_fd);
 
     mylog(log_debug, "remote_fd64=%llu\n", remote_fd64);
